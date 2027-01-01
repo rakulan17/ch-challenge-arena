@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CH-Challenge Arena – Quiz, Reaktion & Speed-Test</title>
+  <meta name="description" content="Wie gut kennst du Schweizerdeutsch? Wie schnell ist deine Reaktion? Teste dich kostenlos, hol dir dein Share-Bild und fordere deine Freunde heraus!" />
+  <meta property="og:title" content="CH-Challenge Arena – Schaffst du meinen Highscore?" />
+  <meta property="og:description" content="3 schnelle Mini-Challenges: Schweizerdeutsch-Quiz, Reaktionszeit-Test & Finde den Ausreisser." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="btn-home" aria-label="Zur Startseite">
+        <span class="brand-badge">CH</span>
+        <span class="brand-text" id="site-title">CH-Challenge Arena</span>
+      </button>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btn-sound" title="Sound ein/aus" aria-label="Sound ein oder aus">🔊</button>
+      </div>
+    </header>
+
+    <!-- STARTANSICHT -->
+    <main id="view-home" class="view active">
+      <section class="hero">
+        <div class="pill">100 % kostenlos · Kein Login · Sofort starten</div>
+        <h1>Schaffst du mehr als deine Freunde?</h1>
+        <p class="subtitle" id="site-tagline">Teste dich in 60 Sekunden, erstelle deine Share-Card und schicke die Challenge direkt weiter.</p>
+      </section>
+
+      <section class="modes-grid">
+        <article class="mode-card" data-mode="swiss">
+          <div class="mode-emoji">🇨🇭</div>
+          <h2>Schweizerdeutsch-Test</h2>
+          <p>10 Begriffe, 12 Sekunden pro Frage. Bist du Bünzli-Profi oder Tourist?</p>
+          <div class="mode-meta">
+            <span class="best-score" id="best-swiss">Rekord: –</span>
+            <span class="play-chip">Spielen →</span>
+          </div>
+        </article>
+
+        <article class="mode-card" data-mode="reaction">
+          <div class="mode-emoji">⚡</div>
+          <h2>Reaktionszeit-Challenge</h2>
+          <p>5 Runden auf die Millisekunde genau. Wie schnell reagiert dein Gehirn?</p>
+          <div class="mode-meta">
+            <span class="best-score" id="best-reaction">Rekord: –</span>
+            <span class="play-chip">Spielen →</span>
+          </div>
+        </article>
+
+        <article class="mode-card" data-mode="oddone">
+          <div class="mode-emoji">🎯</div>
+          <h2>Finde den Ausreisser</h2>
+          <p>30 Sekunden Adrenalin! Finde das eine Symbol, das nicht dazu passt.</p>
+          <div class="mode-meta">
+            <span class="best-score" id="best-oddone">Rekord: –</span>
+            <span class="play-chip">Spielen →</span>
+          </div>
+        </article>
+      </section>
+
+      <div id="home-ad-slot" class="ad-slot hidden"></div>
+    </main>
+
+    <!-- QUIZ: SCHWEIZERDEUTSCH -->
+    <section id="view-swiss" class="view">
+      <div class="hud">
+        <div class="hud-item">Frage <strong id="swiss-progress">1/10</strong></div>
+        <div class="hud-item">Punkte <strong id="swiss-score">0</strong></div>
+        <div class="hud-item">Serie <strong id="swiss-streak">0🔥</strong></div>
+      </div>
+      <div class="timer-bar"><div class="timer-fill" id="swiss-timer-fill"></div></div>
+
+      <div class="game-card">
+        <div class="question-label">Was bedeutet das auf Hochdeutsch?</div>
+        <div class="question-word" id="swiss-word">Anke</div>
+        <div class="question-hint" id="swiss-hint"></div>
+        <div class="options-grid" id="swiss-options"></div>
+      </div>
+    </section>
+
+    <!-- REAKTIONSZEIT -->
+    <section id="view-reaction" class="view">
+      <div class="hud">
+        <div class="hud-item">Runde <strong id="react-round">1/5</strong></div>
+        <div class="hud-item">Ø <strong id="react-avg">–</strong></div>
+        <div class="hud-item">Letzte <strong id="react-last">–</strong></div>
+      </div>
+
+      <button id="react-pad" class="reaction-pad state-idle" type="button">
+        <span class="react-emoji" id="react-emoji">⚡</span>
+        <span class="react-title" id="react-title">Tippen zum Starten</span>
+        <span class="react-sub" id="react-sub">Warte bis es GRÜN wird – dann sofort klicken!</span>
+      </button>
+    </section>
+
+    <!-- FINDE DEN AUSREISSER -->
+    <section id="view-oddone" class="view">
+      <div class="hud">
+        <div class="hud-item">Zeit <strong id="odd-time">30s</strong></div>
+        <div class="hud-item">Level <strong id="odd-level">1</strong></div>
+        <div class="hud-item">Punkte <strong id="odd-score">0</strong></div>
+      </div>
+      <div class="timer-bar"><div class="timer-fill" id="odd-timer-fill"></div></div>
+
+      <div class="game-card odd-card">
+        <div class="question-label">Tippe schnell auf das andere Symbol!</div>
+        <div id="odd-grid" class="odd-grid"></div>
+      </div>
+    </section>
+
+    <!-- ERGEBNIS & SHARE-CARD -->
+    <section id="view-result" class="view">
+      <div class="result-card">
+        <div class="result-badge" id="result-badge">🏆</div>
+        <h2 id="result-title">Starkes Ergebnis!</h2>
+        <div class="result-score" id="result-score">8 / 10</div>
+        <p class="result-rank" id="result-rank">Rang: CH-Profi</p>
+        <p class="result-record hidden" id="result-record">🎉 Neuer persönlicher Rekord!</p>
+
+        <div class="share-preview-wrap">
+          <canvas id="share-canvas" width="1080" height="1080"></canvas>
+        </div>
+
+        <div class="action-grid">
+          <button class="btn btn-primary" id="btn-share-whatsapp">💬 Auf WhatsApp herausfordern</button>
+          <button class="btn btn-secondary" id="btn-download-card">🖼️ Share-Bild speichern</button>
+          <button class="btn btn-secondary" id="btn-copy-text">📋 Text kopieren</button>
+          <button class="btn btn-ghost" id="btn-retry">↻ Nochmal spielen</button>
+        </div>
+
+        <div id="promo-box" class="promo-box hidden">
+          <span class="promo-badge" id="promo-badge">Tipp</span>
+          <h3 id="promo-title"></h3>
+          <p id="promo-text"></p>
+          <a id="promo-link" class="btn btn-promo" target="_blank" rel="noopener noreferrer">Jetzt ansehen</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Made for Fun &amp; Challenges · Läuft komplett im Browser ohne Datenspeicherung auf Servern.</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden">Kopiert!</div>
+
+  <script src="config.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
